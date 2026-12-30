@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Corrida noturna</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Corrida noturna v78</title>
 <meta name="claude:search" content="Jogo 3D de direção em primeira pessoa, inspirado em simuladores, para jogar com o celular deitado. O motorista desvia do trânsito, troca de carro e de cor, muda a câmera, ouve batidas de funk e toma uma bebida de cor escolhida pelo jogador.">
 <style>
 :root{--on:#ff9416;color-scheme:dark}
@@ -23,7 +23,7 @@ button.on{background:var(--on);color:#1a0e00;border-color:var(--on)}
 #corpo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;min-height:176px;align-content:start}
 #corpo button{height:52px;line-height:1.25}#corpo small{display:block;font-weight:400;opacity:.75;font-size:11px}
 </style></head><body>
-<div id="abre" style="position:fixed;inset:0;z-index:9;background:#07080d;display:flex;flex-direction:column;gap:18px;align-items:center;justify-content:center"><b style="font:800 34px system-ui,sans-serif;color:#ff9416">Corrida noturna</b><div style="width:220px;height:6px;border-radius:3px;background:#222636;overflow:hidden"><div id="barra" style="width:8%;height:100%;background:#ff9416"></div></div></div>
+<div id="abre" style="position:fixed;inset:0;z-index:9;background:#07080d;display:flex;flex-direction:column;gap:18px;align-items:center;justify-content:center"><b style="font:800 34px system-ui,sans-serif;color:#ff9416">Corrida noturna v78</b><div style="width:220px;height:6px;border-radius:3px;background:#222636;overflow:hidden"><div id="barra" style="width:8%;height:100%;background:#ff9416"></div></div></div>
 <div id="app">
 <div id="hud" hidden><b id="vel">80</b> km/h<br><span id="km"></span><br><span id="pts"></span><br><small>versão 78 · <span id="m3d"></span><br>Interiores: “Car interior” de Gerhald e “Autonomous GT Car Interior” de benlockett (CC BY), pintado e adaptado<br>Braços: “fps arms” de DJMaesen (CC BY 4.0), adaptados</small></div>
 <div id="msg"></div>
@@ -746,7 +746,33 @@ abreGz('glbpanamera').then(b=>new T.GLTFLoader().parse(b,'',g=>{const p=new T.Gr
 abreGz('glbfusca').then(b=>new T.GLTFLoader().parse(b,'',g=>{const p=new T.Group(),c=g.scene;c.scale.setScalar(4.1/553.8);p.add(c);c.updateMatrixWorld(true);const x=new T.Box3().setFromObject(c),m0=x.getCenter(new T.Vector3());c.position.set(-m0.x,-x.min.y,-m0.z);p.traverse(preparaSombra);p.traverse(o=>{const m=o.material;if(!m)return;m.metalness=Math.min(m.metalness,.25);m.emissiveMap=m.map;m.emissive.set(m.map?'#ffffff':m.color).multiplyScalar(.14)});sc.add(p);fuscaG=p;mostraCarro();if(!$('menu').hidden)pintaMenu()})).catch(e=>console.error(e));
 // Trator (LuizZed36, CC BY 4.0)
 abreGz('glbtrator').then(b=>new T.GLTFLoader().parse(b,'',g=>{const p=new T.Group(),c=g.scene;c.scale.setScalar(1.68);c.rotation.y=Math.PI;p.add(c);c.updateMatrixWorld(true);const x=new T.Box3().setFromObject(c),m0=x.getCenter(new T.Vector3());c.position.set(-m0.x,-x.min.y,-m0.z);p.traverse(preparaSombra);p.traverse(o=>{const m=o.material;if(!m)return;m.metalness=0;m.emissiveMap=m.map;m.emissive.set(m.map?'#ffffff':m.color).multiplyScalar(.8)});sc.add(p);tratorG=p;mostraCarro();if(!$('menu').hidden)pintaMenu()})).catch(e=>console.error(e));
-abreGz('glbnissan').then(b=>new T.GLTFLoader().parse(b,'',g=>{const p=new T.Group(),c=g.scene;c.scale.setScalar(4.6/1090);c.rotation.y=-Math.PI/2;p.add(c);c.updateMatrixWorld(true);const x=new T.Box3().setFromObject(c),m0=x.getCenter(new T.Vector3());c.position.set(-m0.x,-x.min.y,-m0.z);p.traverse(preparaSombra);p.traverse(o=>{const m=o.material;if(!m)return;m.metalness=Math.min(m.metalness,.25);m.emissiveMap=m.map;m.emissive.set(m.map?'#ffffff':m.color).multiplyScalar(.3)});sc.add(p);nissanG=p;mostraCarro();if(!$('menu').hidden)pintaMenu()})).catch(e=>console.error(e));
+function lanternasNissan(c){const k=document.createElement('canvas');k.width=k.height=256;const q=k.getContext('2d'),O=128;
+const disco=(r,cor)=>{q.fillStyle=cor;q.beginPath();q.arc(O,O,r,0,7);q.fill()},anel=(r,w,cor)=>{q.strokeStyle=cor;q.lineWidth=w;q.beginPath();q.arc(O,O,r,0,7);q.stroke()};
+disco(128,'#08080a');anel(120,8,'#5b5d63');disco(114,'#3a0206');
+q.strokeStyle='#6e0a10';q.lineWidth=3;for(let a=0;a<60;a++){const x=Math.cos(a*Math.PI/30),y=Math.sin(a*Math.PI/30);q.beginPath();q.moveTo(O+x*50,O+y*50);q.lineTo(O+x*112,O+y*112);q.stroke()}
+q.shadowColor='#ff1a1a';q.shadowBlur=18;anel(92,20,'#ff1f24');anel(92,5,'#ff8a80');anel(46,13,'#ff2a2a');disco(17,'#ff5148');q.shadowBlur=0;
+q.strokeStyle='#4a0408';q.lineWidth=2;for(let a=0;a<36;a++){const x=Math.cos(a*Math.PI/18),y=Math.sin(a*Math.PI/18);q.beginPath();q.moveTo(O+x*81,O+y*81);q.lineTo(O+x*103,O+y*103);q.stroke()}
+q.strokeStyle='rgba(255,255,255,.22)';q.lineWidth=9;q.lineCap='round';q.beginPath();q.arc(O,O,70,3.5,4.6);q.stroke();
+const tx=new T.CanvasTexture(k);tx.anisotropy=4;const mat=new T.MeshBasicMaterial({map:tx,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+for(const[a,b,d,y,z,r]of[[607.6,-.39,-.361,185.8,154.4,22],[615.5,-.441,-.311,181,107.8,17.8]])for(const s of[1,-1]){const n=new T.Vector3(1,-b,-d*s).normalize(),m=new T.Mesh(new T.CircleGeometry(r,48),mat);m.position.set(a+b*y+d*z,y,z*s).addScaledVector(n,1.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),n);c.add(m)}}
+function escapeNissan(c){const k=document.createElement('canvas');k.width=k.height=128;const q=k.getContext('2d'),O=64;
+const disco=(r,cor)=>{q.fillStyle=cor;q.beginPath();q.arc(O,O,r,0,7);q.fill()};
+const g=q.createLinearGradient(0,0,128,128);g.addColorStop(0,'#f2f4f7');g.addColorStop(.45,'#777c86');g.addColorStop(.7,'#d5d8de');g.addColorStop(1,'#4b4f58');disco(64,g);
+const t=q.createRadialGradient(O,O,30,O,O,54);t.addColorStop(0,'#3b2a55');t.addColorStop(.35,'#2f62c4');t.addColorStop(.7,'#8d5aa6');t.addColorStop(1,'#c79a52');disco(54,t);disco(42,'#121214');disco(34,'#030303');
+q.strokeStyle='#26262b';q.lineWidth=2;for(const r of[14,24]){q.beginPath();q.arc(O,O,r,0,7);q.stroke()}
+const tx=new T.CanvasTexture(k),mat=new T.MeshBasicMaterial({map:tx,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+for(const[x,z]of[[520,148.3],[530,120.6]])for(const s of[1,-1]){const m=new T.Mesh(new T.CircleGeometry(13,40),mat);m.position.set(x,64.2,z*s);m.rotation.y=Math.PI/2;c.add(m)}}
+function pinturaNissan(c){const corpo=c.getObjectByName('corpo');if(!corpo)return;corpo.traverse(o=>{if(!o.isMesh||!o.material.map)return;const m=o.material.clone();o.material=m;
+m.onBeforeCompile=sh=>{sh.vertexShader='varying vec3 vPin;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvPin=position;');
+sh.fragmentShader='varying vec3 vPin;\n'+sh.fragmentShader.replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+{vec3 b=diffuseColor.rgb;if(b.r>.003&&b.r<.3&&b.b>.003&&b.b<.3&&b.g<min(b.r,b.b)*.4){
+vec3 cor=vec3(.52,.55,.59);vec3 azul=vec3(.02,.2,.85);float x=vPin.x,y=vPin.y;
+if(abs(vPin.z)>165.){float l=108.+pow(clamp((x+330.)/800.,0.,1.),2.)*85.;
+if(x>-430.&&x<500.&&(abs(y-l)<13.||abs(y-l-24.)<4.))cor=azul;
+float d=x-(y-110.)*.8;if(y>90.&&y<175.&&d>-440.&&d<-355.&&mod(d+440.,32.)<18.)cor=azul;}
+diffuseColor.rgb=cor;totalEmissiveRadiance=cor*.22;}}`)};
+m.customProgramCacheKey=()=>'pinturaNissan';m.needsUpdate=true})}
+abreGz('glbnissan').then(b=>new T.GLTFLoader().parse(b,'',g=>{const p=new T.Group(),c=g.scene;c.scale.setScalar(4.6/1090);c.rotation.y=-Math.PI/2;p.add(c);c.updateMatrixWorld(true);const x=new T.Box3().setFromObject(c),m0=x.getCenter(new T.Vector3());c.position.set(-m0.x,-x.min.y,-m0.z);p.traverse(preparaSombra);p.traverse(o=>{const m=o.material;if(!m)return;m.metalness=Math.min(m.metalness,.25);m.emissiveMap=m.map;m.emissive.set(m.map?'#ffffff':m.color).multiplyScalar(.3)});lanternasNissan(c);escapeNissan(c);pinturaNissan(c);sc.add(p);nissanG=p;mostraCarro();if(!$('menu').hidden)pintaMenu()})).catch(e=>console.error(e));
 abreGz('glbbmw').then(b=>new T.GLTFLoader().parse(b,'',g=>{montaBMW(g.scene);pronto()},pronto)).catch(pronto);
 
 function tick(now){
@@ -772,8 +798,8 @@ function tick(now){
  moveVegetais(ms*dt);
  hit=Math.max(0,hit-dt);
  for(const c of carros){const u=c.userData;c.visible=!!transito&&u.z>-(window.longe||999);if(!transito)continue;u.z+=(speed-55)/3.6*dt;
-  if(u.z>-4.6&&u.z<3&&Math.abs(u.x-carX)<1.8&&!hit){bateu()}
-  if(u.z>16||u.z<-230){if(u.z>0&&!hit){pts++;if(pts>best){best=pts;grava('rec',best)}}
+  if(u.z>-4.6&&u.z<3&&Math.abs(u.x-carX)<1.8&&!hit&&!window.voando){bateu()}
+  if(u.z>16||u.z<-230){if(u.z>0&&!hit&&!window.voando){pts++;if(pts>best){best=pts;grava('rec',best)}}
    const atras=u.z<0;u.z=atras?14:Math.max(-225,Math.min(-140,...carros.map(o=>o.userData.z-30)));u.x=faixas[Math.random()*3|0];if(atras&&Math.abs(u.x-carX)<2)u.x=carX>0?-3.4:3.4}
   c.position.set(u.x-carX,0,u.z)}
  const dv=window.driftVol?window.driftVol(dt,angV):null;if(dv===null){velV+=((-steer*(bebida?1.35:.75)-angV)*85-velV*11)*dt;angV+=velV*dt}else{angV=dv;velV=0}vol.rotation.z=angV;
@@ -1109,9 +1135,18 @@ desenha=function(){const agora=performance.now(),dt=Math.min(.05,(agora-t0)/1000
 <style>#app button.cheio[style*='translateX']{top:42%!important;right:110px;height:56px;padding:0 22px!important;font-size:17px;border-radius:28px;background:#ff9416;color:#1a0e00}</style>
 <script>
 (()=>{
-// BMWs viram carros normais do trânsito (com colisão)
-let trocou=false;
-function troca(){trocou=true;for(const i of[0,2,5]){const c=carros[i],o=bmwG.clone();o.position.set(0,0,0);o.rotation.set(0,0,0);o.visible=true;[...c.children].forEach(f=>f.visible=false);c.add(o);window.bmwLeve(o)}}
+// os carros da aba Carros andam no trânsito (com colisão); os dois caminhões continuam
+let vez=0;
+function poeModelo(c,lista){const u=c.userData,usados=carros.filter(o=>o!==c).map(o=>o.userData.modelo);
+ let m;for(let i=0;i<lista.length;i++){m=lista[vez++%lista.length];if(!usados.includes(m))break}
+ if(!u.clones){u.clones=new Map();u.original=[...c.children]}
+ let o=u.clones.get(m);
+ if(!o){o=m.clone();o.position.set(0,0,0);o.rotation.set(0,0,0);c.add(o);window.bmwLeve(o);u.clones.set(m,o)}
+ u.original.forEach(f=>f.visible=false);u.clones.forEach(x=>x.visible=x===o);u.modelo=m}
+function troca(){const lista=[bmwG,porscheG,mclarenG,panameraG,fuscaG,nissanG].filter(Boolean);if(!lista.length)return;
+ for(const i of[0,2,4,5,6]){const c=carros[i],u=c.userData,z=u.z;
+  // troca de modelo só quando o carro reaparece longe, fora da vista
+  if(!u.modelo||(z<-130&&z<u.zAntes-40))poeModelo(c,lista);u.zAntes=z}}
 // buzina: o carro da frente acelera e sai; nunca três lado a lado
 document.getElementById('bz').addEventListener('pointerdown',()=>{
  const a=carros.filter(c=>{const u=c.userData;return u.z<2&&u.z>-70&&Math.abs(u.x-carX)<2.2}).sort((p,q)=>q.userData.z-p.userData.z)[0];if(a)a.userData.fuga=4});
@@ -1129,7 +1164,7 @@ function medeJanela(){const usaGT=!!(gt&&gtG);if(feito===usaGT)return;
 window.janela=(aberta,mostra)=>{if(mostra)medeJanela();if(vid){vid.visible=mostra;vid.geometry.setDrawRange(0,Math.round(total*(1-aberta)/6)*6)}};
 const antes=desenha;let t0=0;
 desenha=function(){const agora=performance.now(),dt=Math.min(.05,(agora-t0)/1000);t0=agora;
- if(bmwG&&!trocou)troca();
+ troca();
  for(const c of carros){const u=c.userData;if(!(u.fuga>0))continue;if(u.z>3||u.z<-225){u.fuga=0;continue}
   const av=20/3.6*dt,f=carros.filter(o=>o!==c&&o.userData.z<u.z&&Math.abs(o.userData.x-u.x)<2).map(o=>o.userData.z);
   if(f.length){const alvo=Math.max(...f)+10;if(u.z-av<=alvo){u.z=Math.min(u.z,alvo);u.fuga=0}else u.z-=av}else{u.z-=av;u.fuga-=dt}}
@@ -1181,10 +1216,12 @@ const est=[];for(let i=0;i<600;i++)est.push((Math.random()-.5)*260,Math.random()
 const eg=new T.BufferGeometry();eg.setAttribute('position',new T.Float32BufferAttribute(est,3));ceu.add(new T.Points(eg,new T.PointsMaterial({color:'#fff',size:.45,fog:false})));
 let carrosC=[];
 const flash=document.createElement('div');flash.style.cssText='position:absolute;inset:0;pointer-events:none;background:#ffd6f4;opacity:0';R3.domElement.after(flash);
-function comeca(){voo=0;const box_=new T.Box3(),c=new T.Vector3(),t=new T.Vector3();sc.updateMatrixWorld(true);
+function comeca(){voo=0;window.voando=true;const box_=new T.Box3(),c=new T.Vector3(),t=new T.Vector3();sc.updateMatrixWorld(true);
  salvo={fundo:sc.background,fog:sc.fog,mundo:sc.children.filter(o=>{if(o===cabine||o===cam||o===ceu||o.isLight||!o.visible)return false;box_.setFromObject(o);if(box_.isEmpty())return false;box_.getCenter(c);box_.getSize(t);return !(c.distanceTo(P(0,1.1,-.4))<2&&t.length()<6)}).map(o=>[o,o.position.y])};
  if(bmwG&&!carrosC.length)carrosC=[[-6,.5,-14],[5,2,-22],[-2,4,-38]].map(p=>{const o=bmwG.clone();o.visible=true;o.userData.p=p;ceu.add(o);return o})}
-function acaba(){for(const[o,y]of salvo.mundo){o.position.y=y;o.visible=true}sc.background=salvo.fundo;sc.fog=salvo.fog;ceu.visible=false;voo=-1;flash.style.opacity=0}
+function acaba(){for(const[o,y]of salvo.mundo){o.position.y=y;o.visible=true}sc.background=salvo.fundo;sc.fog=salvo.fog;ceu.visible=false;voo=-1;flash.style.opacity=0;
+ // pousa com a pista livre à frente
+ window.voando=false;carros.forEach((c,i)=>{c.userData.z=-60-i*30;c.userData.fuga=0})}
 const antes=desenha;
 desenha=function(){const agora=performance.now(),dt=Math.min(.05,(agora-t0)/1000),w=agora/1000;t0=agora;
  cx.style.display=nivel<.1&&e<0&&gole<0&&bebida&&!window.fumo&&voo<0&&!/Enchendo/.test($('be').textContent)?'flex':'none';
